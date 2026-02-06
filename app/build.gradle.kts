@@ -18,6 +18,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // URL por defecto en debug: usar HTTP si el servidor en ese puerto no tiene TLS
+        buildConfigField("String", "API_BASE_URL", "\"http://54.160.219.21:8000/\"")
     }
 
     buildTypes {
@@ -27,6 +30,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Para release preferimos HTTPS
+            buildConfigField("String", "API_BASE_URL", "\"https://54.160.219.21:8000/\"")
         }
     }
     compileOptions {
@@ -38,6 +43,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // habilita la generación de BuildConfig para que buildConfigField funcione
+        buildConfig = true
     }
 }
 
@@ -50,6 +57,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.text.google.fonts)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.com.squareup.retrofit2.retrofit)
+    implementation(libs.com.squareup.retrofit2.converter.gson)
+    implementation("androidx.compose.material:material-icons-extended")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

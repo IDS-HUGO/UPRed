@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permite cleartext solo para el host seleccionado (solo para desarrollo) -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">54.160.219.21</domain>
+    </domain-config>
+
+    <!-- Mantiene por defecto el resto del tráfico seguro -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
